@@ -1,0 +1,9 @@
+{
+  "name": "PT Digital Asia Utama",
+  "short_name": "Nitro PDF Pro",
+  "description": "Reseller resmi Nitro PDF Pro di Indonesia \u2014 Powering the Document Workflows You Depend On. Lisensi legal, aktivasi cepat, dukungan Bahasa Indonesia.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#1a2332",
+  "theme_color": "#d93706"
+}

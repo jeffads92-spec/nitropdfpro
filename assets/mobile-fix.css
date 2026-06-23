@@ -1,0 +1,1185 @@
+/* ═══════════════════════════════════════════════════════════════
+   mobile-fix.css — Perbaikan layout mobile menyeluruh
+   Nitropdfpro reseller mirror — mencegah konten terpotong di mobile
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── 1. Fondasi: cegah horizontal overflow ── */
+html {
+  overflow-x: hidden !important;
+}
+body {
+  overflow-x: hidden !important;
+  max-width: 100vw !important;
+}
+
+/* ── 2. Section padding dikurangi di mobile ── */
+@media (max-width: 767px) {
+  section,
+  .dnd-section,
+  .content-wrapper--vertical-spacing {
+    padding: 3.2rem 1.2rem !important;
+  }
+
+  /* Content wrapper tidak overflow */
+  .content-wrapper,
+  .content-wrapper--wide,
+  .content-wrapper--narrow {
+    padding-left: 1.2rem !important;
+    padding-right: 1.2rem !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* DND section row inner container */
+  .dnd-section > .row-fluid {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+}
+
+/* ── 3. HubSpot span columns → full width di mobile ── */
+@media (max-width: 767px) {
+  /* Override span kolom */
+  .row-fluid [class*="span"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    float: none !important;
+    margin-left: 0 !important;
+    box-sizing: border-box !important;
+    flex-basis: 100% !important;
+  }
+
+  /* ── KRITIS: Override editor padding cells yang terlalu besar di mobile ──
+     cell_17773233053544 = Hero kiri (span7) — desktop padding: 50px 40px
+     cell_17443942362912 = Smart Redact kiri (span7) — desktop padding: 80px 100px
+     Pada layar 360px, 40px×2 sisi = 80px → hanya sisa 280px konten.
+     100px×2 sisi = 200px → sisa 160px konten = terpotong parah.  */
+  .cell_17773233053544-padding {
+    padding: 2rem 1.2rem !important;
+  }
+
+  .cell_17773233053544-margin {
+    margin-top: 0 !important;
+  }
+
+  .cell_17443942362912-padding {
+    padding: 3rem 1.2rem !important;
+  }
+
+  /* Row fluid container */
+  .row-fluid {
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+  }
+
+  /* ── Row padding overrides: kurangi padding vertikal & horizontal besar ── */
+  .dnd_area-row-0-padding {
+    padding: 0 !important;
+  }
+
+  .dnd_area-row-1-padding {
+    padding: 2rem 0 !important;
+  }
+
+  .dnd_area-row-2-padding {
+    padding: 3.2rem 1.2rem !important;
+  }
+
+  .dnd_area-row-3-padding {
+    padding: 0 !important;
+  }
+
+  .dnd_area-row-4-padding {
+    padding: 3.2rem 1.2rem !important;
+  }
+
+  .dnd_area-row-5-padding {
+    padding: 2.4rem 1.2rem !important;
+  }
+
+  .dnd_area-row-6-padding {
+    padding: 0 !important;
+  }
+
+  .dnd_area-row-7-padding {
+    padding: 1.2rem 0 !important;
+  }
+
+  .dnd_area-row-8-padding {
+    padding: 1.6rem 1.2rem 2.4rem !important;
+  }
+
+  .dnd_area-row-9-padding {
+    padding: 0 !important;
+  }
+
+  .dnd_area-row-10-padding {
+    padding: 0 !important;
+  }
+
+  .dnd_area-row-11-padding {
+    padding: 0 !important;
+  }
+
+  .dnd_area-row-12-padding {
+    padding: 0 !important;
+  }
+
+  .dnd_area-row-13-padding {
+    padding: 1rem 1.2rem !important;
+  }
+
+  .dnd_area-row-14-padding {
+    padding: 3.2rem 1.2rem 0.5rem !important;
+  }
+
+  .dnd_area-row-15-padding {
+    padding: 2.4rem 1.2rem 2rem !important;
+  }
+
+  .dnd_area-row-16-padding {
+    padding: 1.2rem 0 !important;
+  }
+
+  .dnd_area-row-17-padding {
+    padding: 3.2rem 1.2rem 1.6rem !important;
+  }
+
+  .dnd_area-row-18-padding {
+    padding: 0 !important;
+  }
+
+  .dnd_area-row-19-padding {
+    padding: 0 !important;
+  }
+
+  .dnd_area-row-20-padding {
+    padding: 0 1.2rem 1.2rem !important;
+  }
+
+  .dnd_area-row-21-padding {
+    padding-bottom: 1.2rem !important;
+  }
+
+  .dnd_area-row-23-padding {
+    padding: 0 !important;
+  }
+
+  /* Margin besar di antar-row dikurangi */
+  .cell_17768793871573-row-1-margin {
+    margin-bottom: 2.4rem !important;
+  }
+}
+
+/* ── 4. Header & navigasi ── */
+@media (max-width: 1024px) {
+  .header,
+  .header__container {
+    max-width: 100vw !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  .header__inner {
+    flex-wrap: nowrap !important;
+    gap: 0.8rem !important;
+    padding: 0 1.2rem !important;
+  }
+
+  /* Navigation area */
+  .header__navigation {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* Sembunyikan language switcher di mobile */
+  .header__language {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .header__container {
+    padding: 0 !important;
+  }
+
+  .header__inner {
+    padding: 0.8rem 1.2rem !important;
+    min-height: 56px !important;
+  }
+
+  /* Logo ukuran disesuaikan */
+  .header__logo img,
+  .header__logo a img {
+    width: 60px !important;
+    height: auto !important;
+  }
+}
+
+/* ── 5. Reseller bar (atas) ── */
+@media (max-width: 480px) {
+  .hermes-reseller-bar {
+    font-size: 12px !important;
+    padding: 6px 10px !important;
+  }
+}
+
+/* ── 6. Hero section typography ── */
+@media (max-width: 767px) {
+  .hero-headline h1 {
+    font-size: clamp(2rem, 6.5vw, 2.8rem) !important;
+    line-height: 1.25 !important;
+    word-break: break-word !important;
+  }
+
+  .article-summary h3 {
+    font-size: clamp(1.3rem, 4vw, 1.6rem) !important;
+    font-weight: normal !important;
+  }
+
+  /* H2 di section */
+  h2, .h2 {
+    font-size: clamp(1.6rem, 5vw, 2.4rem) !important;
+    line-height: 1.25 !important;
+  }
+
+  h3, .h3 {
+    font-size: clamp(1.4rem, 4.5vw, 2rem) !important;
+  }
+
+  h4, .h4 {
+    font-size: clamp(1.3rem, 3.8vw, 1.6rem) !important;
+    line-height: 1.45 !important;
+  }
+
+  /* Hero overline/label */
+  .hero__overline,
+  .overline {
+    font-size: 1.4rem !important;
+  }
+}
+
+/* ── 7. Tombol CTA wrap & ukuran ── */
+@media (max-width: 767px) {
+  /* Tombol group */
+  .buttons {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 1rem !important;
+  }
+
+  .buttons-bar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0.8rem !important;
+  }
+
+  .buttons .button,
+  .buttons-bar .button {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+    white-space: normal !important;
+    box-sizing: border-box !important;
+    padding-left: 1.2rem !important;
+    padding-right: 1.2rem !important;
+    font-size: 1.4rem !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .buttons .button,
+  .buttons-bar .button {
+    width: 100% !important;
+    flex-basis: 100% !important;
+  }
+}
+
+/* ── 8. Icon cards (4 kolom → 2 kolom → 1 kolom) ── */
+@media (max-width: 767px) {
+  .icon-cards {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 1.6rem !important;
+  }
+
+  .icon-cards__card {
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .icon-cards {
+    grid-template-columns: 1fr !important;
+    gap: 1.2rem !important;
+  }
+}
+
+/* ── 9. Content header & lead text ── */
+@media (max-width: 767px) {
+  .content-header__heading {
+    font-size: clamp(1.6rem, 5vw, 2.4rem) !important;
+    line-height: 1.25 !important;
+  }
+
+  .content-header__rich-text {
+    font-size: 1.4rem !important;
+  }
+}
+
+/* ── 10. Capabilities carousel ── */
+@media (max-width: 767px) {
+  .capabilities-carousel {
+    overflow: hidden !important;
+    max-width: 100vw !important;
+  }
+
+  .capabilities-carousel__cards {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scroll-snap-type: x mandatory !important;
+    display: flex !important;
+    gap: 1.2rem !important;
+    padding: 0.8rem 1.2rem !important;
+  }
+
+  .capabilities-carousel__card {
+    flex: 0 0 85% !important;
+    width: 85% !important;
+    max-width: 85% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    scroll-snap-align: start !important;
+    border-radius: 1.2rem !important;
+  }
+
+  .capabilities-carousel__card-inner {
+    flex-direction: column !important;
+    overflow: hidden !important;
+    max-width: 100% !important;
+  }
+
+  .capabilities-carousel__card-inner img {
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100% !important;
+  }
+
+  .capabilities-carousel__card-details {
+    padding: 1.4rem !important;
+    overflow: hidden !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .capabilities-carousel__card-title {
+    font-size: 1.6rem !important;
+  }
+
+  .capabilities-carousel__card-rich-text,
+  .capabilities-carousel__card-rich-text p {
+    overflow: hidden !important;
+    max-width: 100% !important;
+    overflow-wrap: break-word !important;
+    word-wrap: break-word !important;
+    white-space: normal !important;
+    font-size: 1.4rem !important;
+  }
+
+  /* Cegah Flickity cell overflow */
+  .flickity-slider {
+    overflow: hidden !important;
+  }
+
+  .flickity-enabled {
+    overflow: hidden !important;
+  }
+}
+
+/* ── 11. Logo carousel ── */
+@media (max-width: 767px) {
+  .logo-carousel {
+    overflow: hidden !important;
+    max-width: 100% !important;
+    padding: 0 1.2rem !important;
+    box-sizing: border-box !important;
+  }
+
+  .logo-carousel__logos {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 1.2rem !important;
+    justify-content: center !important;
+    align-items: center !important;
+    overflow: hidden !important;
+  }
+
+  .logo-carousel__logo {
+    max-width: 70px !important;
+    height: auto !important;
+    flex-shrink: 0 !important;
+  }
+}
+
+/* ── 12. Testimonial carousel ── */
+@media (max-width: 767px) {
+  .testimonial-carousel--v2 {
+    overflow: hidden !important;
+  }
+
+  .flickity-viewport {
+    overflow: hidden !important;
+  }
+
+  .testimonial-carousel--v2 .flickity-viewport {
+    overflow: hidden !important;
+  }
+
+  .testimonial-carousel--v2 .testimonial__quote,
+  .testimonial-carousel--v2 .testimonial__body {
+    overflow: hidden !important;
+    max-width: 100% !important;
+    overflow-wrap: break-word !important;
+    white-space: normal !important;
+  }
+
+  /* Testimonial card lebar penuh */
+  .testimonial-carousel--v2 .testimonial {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* ── 13. Price cards ── */
+@media (max-width: 767px) {
+  /* Cegah cards harga overflow */
+  [class*="v2b_price_card"],
+  [class*="price-card"],
+  [class*="price_card"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .price-card__card-option-buttons {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.8rem !important;
+  }
+
+  .price-card__card-option-buttons .button {
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+}
+
+/* ── 14. FAQ section ── */
+@media (max-width: 767px) {
+  .faqs-2__question,
+  .faq__question {
+    font-size: 1.4rem !important;
+    padding: 1.2rem 1.2rem !important;
+  }
+}
+
+/* ── 15. G2 badges / image grid ── */
+@media (max-width: 767px) {
+  .hs-image__grid__list {
+    gap: 12px 16px !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+  }
+
+  .hs-image__grid__list__item {
+    flex: 0 1 calc(33.333% - 12px) !important;
+    max-width: 90px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .hs-image__grid__list__item {
+    flex: 0 1 calc(50% - 8px) !important;
+  }
+}
+
+/* ── 16. Tabel overflow scroll ── */
+@media (max-width: 767px) {
+  table:not([class*="faqs"]) {
+    display: block !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    max-width: 100% !important;
+  }
+}
+
+/* ── 17. Gambar global ── */
+@media (max-width: 767px) {
+  img:not([class*="hs-language"]):not([class*="icon"]):not(.hermes-wa-fab svg) {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* HubSpot image widget */
+  .hs-image-widget,
+  .hs_cos_wrapper_type_linked_image img,
+  .hs_cos_wrapper_type_logo img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* Gambar dengan width inline besar (seperti divider dots width:968px) */
+  img[style*="width:968px"],
+  img[style*="width: 968px"] {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* ── 18. Teks tidak overflow ── */
+@media (max-width: 767px) {
+  p, li, td, th, blockquote, dt, dd {
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+  }
+}
+
+/* ── 19. Floating WA button ── */
+@media (max-width: 480px) {
+  a.hermes-wa-fab {
+    right: 12px !important;
+    bottom: 12px !important;
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  a.hermes-wa-fab svg {
+    width: 24px !important;
+    height: 24px !important;
+  }
+}
+
+/* ── 20. BOF CTAs section ── */
+@media (max-width: 767px) {
+  .bof-ctas {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.6rem !important;
+    align-items: center !important;
+  }
+
+  .bof-ctas__item {
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  .bof-ctas__content {
+    text-align: center !important;
+  }
+}
+
+/* ── 21. Accordion image ── */
+@media (max-width: 767px) {
+  .accordion-image {
+    flex-direction: column !important;
+  }
+
+  .accordion-image__image {
+    width: 100% !important;
+    height: auto !important;
+  }
+}
+
+/* ── 22. Cards carousel ── */
+@media (max-width: 767px) {
+  .cards-carousel {
+    overflow: hidden !important;
+  }
+
+  .cards-carousel .flickity-viewport {
+    overflow: hidden !important;
+  }
+
+  .cards-carousel .card__body,
+  .cards-carousel .card__description {
+    overflow: hidden !important;
+    overflow-wrap: break-word !important;
+    white-space: normal !important;
+  }
+}
+
+/* ── 23. Tab sections ── */
+@media (max-width: 767px) {
+  .tab-sections__tabs {
+    flex-wrap: wrap !important;
+    gap: 0.8rem !important;
+  }
+
+  .tab-sections__tab {
+    flex: 1 1 auto !important;
+    min-width: 12rem !important;
+    text-align: center !important;
+  }
+}
+
+/* ── 24. Header Smart Redact section (background image) ── */
+@media (max-width: 767px) {
+  .dnd_area-row-3-background-image {
+    background-size: cover !important;
+    background-position: center !important;
+  }
+
+  /* Padding section yang di-override HubSpot editor (inline) */
+  [style*="padding: 100px"] {
+    padding: 32px 12px !important;
+  }
+}
+
+/* ── 25. HubSpot module wrapper overflow ── */
+@media (max-width: 767px) {
+  .hs_cos_wrapper,
+  .hs_cos_wrapper_widget {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+}
+
+/* ── 26. Mobile nav panel ── */
+#hermes-mobile-nav .hermes-mobile-nav-panel {
+  padding-top: 5.6rem !important;
+}
+
+/* ── 27. Scroll anchor offset ── */
+@media (max-width: 767px) {
+  :target {
+    scroll-margin-top: 7rem;
+  }
+}
+
+/* ── 28. CTA card ── */
+@media (max-width: 767px) {
+  .cta-card {
+    padding: 2rem 1.2rem !important;
+  }
+
+  .cta-card__actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 1rem !important;
+  }
+
+  .cta-card__actions .button {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+}
+
+/* ── 29. Testimonial cards ── */
+@media (max-width: 767px) {
+  .testimonial {
+    padding: 1.6rem !important;
+  }
+}
+
+/* ── 30. Comparison table ── */
+@media (max-width: 767px) {
+  .comparison-table {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+}
+
+/* ── 31. Stats section ── */
+@media (max-width: 767px) {
+  .stats-1 {
+    flex-wrap: wrap !important;
+    gap: 2rem !important;
+  }
+
+  .stats-1__stat {
+    flex: 1 1 calc(50% - 1rem) !important;
+    min-width: 10rem !important;
+  }
+}
+
+/* ── 32. Product feature panel ── */
+@media (max-width: 767px) {
+  .product-feature-panel {
+    flex-direction: column !important;
+  }
+
+  .product-feature-panel__image {
+    width: 100% !important;
+    height: auto !important;
+  }
+}
+
+/* ── 33. Inline styles override — konten yang pakai padding/font besar ── */
+@media (max-width: 767px) {
+  /* Font size inline yang terlalu besar */
+  [style*="font-size: 18px"],
+  [style*="font-size:18px"] {
+    font-size: 15px !important;
+  }
+
+  /* Padding inline besar */
+  [style*="padding-left: 40px"],
+  [style*="padding-left:40px"] {
+    padding-left: 12px !important;
+  }
+  [style*="padding-right: 40px"],
+  [style*="padding-right:40px"] {
+    padding-right: 12px !important;
+  }
+}
+
+/* ── 34. Image responsive khusus ── */
+@media (max-width: 767px) {
+  /* Gambar di section AI background */
+  .dnd_area-row-3-background-image img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* Background gambar hero man — disembunyikan di mobile karena kolom sudah full-width */
+  .widget_1777323616805-hidden {
+    display: none !important;
+  }
+
+  img[alt="Background_Man_Cropped"] {
+    display: none !important;
+  }
+}
+
+/* ── 35. Icon cards: tombol teks tidak terpotong ── */
+@media (max-width: 767px) {
+  .icon-cards__card-button {
+    white-space: normal !important;
+    flex-wrap: wrap !important;
+    word-break: break-word !important;
+    gap: 0.4rem !important;
+    font-size: 1.3rem !important;
+  }
+
+  .icon-cards__card-button span:first-child {
+    white-space: normal !important;
+  }
+
+  /* Icon arrow SVG di tombol — cegah melebar */
+  .icon-cards__card-button svg {
+    flex-shrink: 0 !important;
+    width: 1.2rem !important;
+    height: 1.2rem !important;
+  }
+
+  /* Button icon class umum — cegah SVG raksasa */
+  .button--icon svg {
+    width: 1.4rem !important;
+    height: 1.4rem !important;
+    flex-shrink: 0 !important;
+  }
+}
+
+/* ── 36. Image cards module ── */
+@media (max-width: 767px) {
+  .image-cards {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.2rem !important;
+  }
+
+  .image-cards__card {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* ── 37. Konten global: cegah overflow keluar viewport ── */
+@media (max-width: 767px) {
+  /* Semua container level 1 */
+  .body-container,
+  .body-container-wrapper,
+  .body-wrapper,
+  .page {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Teks dengan warna inline */
+  [style*="color"] {
+    overflow-wrap: break-word !important;
+  }
+
+  /* Container-fluid */
+  .container-fluid {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
+/* ── 38. hermes-mirror wrapper padding — override double-padding ──
+   body.hermes-mirror rule di inline style menambahkan
+   padding-left/right: 12px ke SEMUA [class*="container"]/[class*="wrapper"],
+   ini bertumpuk dengan padding section kita. Kita reset di sini. */
+@media (max-width: 767px) {
+  body.hermes-mirror .dnd-section[class*="row"] {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* row-fluid-wrapper tidak butuh padding tambahan */
+  body.hermes-mirror .row-fluid-wrapper {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Pastikan content-wrapper di mobile tidak terlalu sempit */
+  body.hermes-mirror .content-wrapper,
+  body.hermes-mirror .content-wrapper--wide,
+  body.hermes-mirror .content-wrapper--narrow {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
+/* ── 39. Section dengan latar gambar ── */
+@media (max-width: 767px) {
+  [class*="background-image"] {
+    background-attachment: scroll !important;
+  }
+}
+
+/* ── 40. Footer reseller mobile ── */
+@media (max-width: 767px) {
+  footer.hermes-reseller-footer {
+    padding: 14px 12px 10px !important;
+  }
+
+  footer.hermes-reseller-footer .hrf-inner {
+    padding: 0 4px !important;
+  }
+
+  footer.hermes-reseller-footer .hrf-meta {
+    grid-template-columns: 1fr !important;
+  }
+
+  footer.hermes-reseller-footer .hrf-address {
+    padding-left: 0 !important;
+  }
+}
+
+/* ── 41. Gonitro nav mobile perbaikan ── */
+@media (max-width: 767px) {
+  body.hermes-mirror.gonitro-mirror .hermes-gonitro-nav-list {
+    flex-wrap: wrap !important;
+  }
+
+  body.hermes-mirror.gonitro-mirror .hermes-gonitro-nav-ctas {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  body.hermes-mirror.gonitro-mirror .hermes-gonitro-nav-ctas .button {
+    font-size: 12px !important;
+    padding: 6px 10px !important;
+    min-width: 0 !important;
+  }
+}
+
+/* ── 42. Content header — "Why choose Nitro" section ── */
+@media (max-width: 767px) {
+  .content-header--full {
+    text-align: left !important;
+  }
+
+  .content-header--full .content-header__content {
+    max-width: 100% !important;
+  }
+}
+
+/* ── 43. Flexbox positioning widgets — cegah overflow ── */
+@media (max-width: 767px) {
+  [class*="-flexbox-positioning"] {
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+
+  [class*="-flexbox-positioning"] > div {
+    max-width: 100% !important;
+  }
+}
+
+/* ── 44. Extra small screens ── */
+@media (max-width: 360px) {
+  section,
+  .dnd-section,
+  .content-wrapper--vertical-spacing {
+    padding: 2.4rem 0.8rem !important;
+  }
+
+  .cell_17773233053544-padding,
+  .cell_17443942362912-padding {
+    padding: 1.6rem 0.8rem !important;
+  }
+
+  h2, .h2 {
+    font-size: clamp(1.4rem, 5vw, 2rem) !important;
+  }
+
+  h3, .h3 {
+    font-size: clamp(1.3rem, 4.5vw, 1.8rem) !important;
+  }
+
+  .capabilities-carousel__card {
+    flex: 0 0 90% !important;
+    width: 90% !important;
+    max-width: 90% !important;
+  }
+
+  .icon-cards {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   BLOK OVERRIDE KRITIS — ditambahkan setelah analisis mendalam
+   Semua rule di bawah menggunakan body.hermes-mirror prefix agar
+   specificity-nya mengalahkan inline !important dari HubSpot editor.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── 45. KRITIS: cell padding — hero & smart-redact section ──
+   Desktop inline: cell_17773233053544 = padding: 50px 40px !important
+                   cell_17443942362912 = padding: 80px 100px !important
+   Pada 360px: 40px×2=80px sisa, 100px×2=200px sisa → konten terpotong. */
+@media (max-width: 767px) {
+  body.hermes-mirror .cell_17773233053544-padding,
+  body.hermes-mirror .cell_17773233053544-padding.dnd-column {
+    padding-top:    2rem !important;
+    padding-bottom: 2rem !important;
+    padding-left:   1.6rem !important;
+    padding-right:  1.6rem !important;
+  }
+
+  body.hermes-mirror .cell_17773233053544-margin {
+    margin-top: 0 !important;
+  }
+
+  body.hermes-mirror .cell_17443942362912-padding,
+  body.hermes-mirror .cell_17443942362912-padding.dnd-column {
+    padding-top:    3rem !important;
+    padding-bottom: 3rem !important;
+    padding-left:   1.6rem !important;
+    padding-right:  1.6rem !important;
+  }
+}
+
+/* ── 46. KRITIS: row-14 padding-top 100px → dikurangi ── */
+@media (max-width: 767px) {
+  body.hermes-mirror .dnd_area-row-14-padding {
+    padding-top:    3.2rem !important;
+    padding-bottom: 1.6rem !important;
+  }
+}
+
+/* ── 47. Row padding besar lainnya (row-2: 80/100px, row-4: 80/80px,
+         row-17: 80/25px) — override dengan body.hermes-mirror prefix ── */
+@media (max-width: 767px) {
+  body.hermes-mirror .dnd_area-row-2-padding {
+    padding-top:    3.2rem !important;
+    padding-bottom: 3.2rem !important;
+  }
+
+  body.hermes-mirror .dnd_area-row-4-padding {
+    padding-top:    3.2rem !important;
+    padding-bottom: 3.2rem !important;
+  }
+
+  body.hermes-mirror .dnd_area-row-5-padding {
+    padding-top:    2.4rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  body.hermes-mirror .dnd_area-row-17-padding {
+    padding-top:    3.2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  body.hermes-mirror .dnd_area-row-15-padding {
+    padding-top:    2.4rem !important;
+    padding-bottom: 2rem !important;
+    padding-left:   1.6rem !important;
+    padding-right:  1.6rem !important;
+  }
+}
+
+/* ── 48. KRITIS: double-padding dari hermes-mirror rule (baris 1149-1154
+   di index.html) — rule itu menambahkan padding-left/right: 12px ke SEMUA
+   elemen berclass *container*/*wrapper* (kecuali hs_cos_wrapper dan
+   row-fluid-wrapper). Ini bertumpuk dengan padding section kita.
+   Kita zero-out padding horizontal di elemen yang sudah mendapat padding
+   dari section parent-nya, menggunakan specificity yang sama/lebih tinggi. ── */
+@media (max-width: 767px) {
+  /* body-container & body-wrapper: parent terluar, cukup padding dari section */
+  body.hermes-mirror .body-wrapper,
+  body.hermes-mirror .body-container,
+  body.hermes-mirror .body-container-wrapper {
+    padding-left:  0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* content-wrapper: sudah ada padding dari dnd-section parent */
+  body.hermes-mirror .content-wrapper,
+  body.hermes-mirror .content-wrapper--wide,
+  body.hermes-mirror .content-wrapper--narrow {
+    padding-left:  0 !important;
+    padding-right: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* row-fluid-wrapper: tidak perlu padding tambahan */
+  body.hermes-mirror .row-fluid-wrapper {
+    padding-left:  0 !important;
+    padding-right: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* container-fluid: sama */
+  body.hermes-mirror .container-fluid {
+    padding-left:  0 !important;
+    padding-right: 0 !important;
+  }
+}
+
+/* ── 49. Span columns — pastikan full-width dengan body.hermes-mirror prefix ── */
+@media (max-width: 767px) {
+  body.hermes-mirror .row-fluid [class*="span"],
+  body.hermes-mirror .row-fluid .span7,
+  body.hermes-mirror .row-fluid .span5,
+  body.hermes-mirror .row-fluid .span6,
+  body.hermes-mirror .row-fluid .span4,
+  body.hermes-mirror .row-fluid .span8,
+  body.hermes-mirror .row-fluid .span3 {
+    width:       100% !important;
+    min-width:   0 !important;
+    max-width:   100% !important;
+    float:       none !important;
+    margin-left: 0 !important;
+    flex-basis:  100% !important;
+    box-sizing:  border-box !important;
+  }
+
+  /* dnd-column: sama */
+  body.hermes-mirror .dnd-column {
+    width:       100% !important;
+    max-width:   100% !important;
+    flex-basis:  100% !important;
+    box-sizing:  border-box !important;
+  }
+}
+
+/* ── 50. Inline style [style*="padding"] yang sangat besar — generik ── */
+@media (max-width: 767px) {
+  /* Padding kiri/kanan besar via inline style */
+  body.hermes-mirror [style*="padding-left: 64px"],
+  body.hermes-mirror [style*="padding-left:64px"] {
+    padding-left: 1.6rem !important;
+  }
+  body.hermes-mirror [style*="padding-right: 64px"],
+  body.hermes-mirror [style*="padding-right:64px"] {
+    padding-right: 1.6rem !important;
+  }
+  body.hermes-mirror [style*="padding-left: 80px"],
+  body.hermes-mirror [style*="padding-left:80px"] {
+    padding-left: 1.6rem !important;
+  }
+  body.hermes-mirror [style*="padding-right: 80px"],
+  body.hermes-mirror [style*="padding-right:80px"] {
+    padding-right: 1.6rem !important;
+  }
+  body.hermes-mirror [style*="padding-left: 100px"],
+  body.hermes-mirror [style*="padding-left:100px"] {
+    padding-left: 1.6rem !important;
+  }
+  body.hermes-mirror [style*="padding-right: 100px"],
+  body.hermes-mirror [style*="padding-right:100px"] {
+    padding-right: 1.6rem !important;
+  }
+}
+
+/* ── 51. Hero text card — kartu konten di hero section ── */
+@media (max-width: 767px) {
+  body.hermes-mirror .hero-headline,
+  body.hermes-mirror .hero-headline h1 {
+    font-size:    clamp(2rem, 6.5vw, 2.6rem) !important;
+    line-height:  1.25 !important;
+    word-break:   break-word !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  body.hermes-mirror .article-summary,
+  body.hermes-mirror .article-summary h3 {
+    font-size: clamp(1.3rem, 4vw, 1.6rem) !important;
+    line-height: 1.5 !important;
+    overflow-wrap: break-word !important;
+  }
+}
+
+/* ── 52. Kartu "Become a partner" dan kartu-kartu seksi hero bawah ── */
+@media (max-width: 767px) {
+  /* Pastikan kartu DND tidak ada overflow tersembunyi yang memotong teks */
+  body.hermes-mirror .dnd-column > .hs_cos_wrapper {
+    overflow: visible !important;
+    max-width: 100% !important;
+  }
+
+  /* Padding widget module besar */
+  body.hermes-mirror [id^="hs_cos_wrapper"] {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+}
+
+/* ── 53. Pastikan semua teks di mobile tidak terpotong ── */
+@media (max-width: 767px) {
+  body.hermes-mirror p,
+  body.hermes-mirror li,
+  body.hermes-mirror h1,
+  body.hermes-mirror h2,
+  body.hermes-mirror h3,
+  body.hermes-mirror h4,
+  body.hermes-mirror span,
+  body.hermes-mirror a {
+    overflow-wrap: break-word !important;
+    word-break:    break-word !important;
+    max-width:     100% !important;
+  }
+}
+
+/* ── 54. Extra kecil (≤360px) — versi body.hermes-mirror ── */
+@media (max-width: 360px) {
+  body.hermes-mirror .cell_17773233053544-padding,
+  body.hermes-mirror .cell_17443942362912-padding {
+    padding: 1.6rem 1.2rem !important;
+  }
+
+  body.hermes-mirror .dnd_area-row-14-padding {
+    padding-top: 2.4rem !important;
+  }
+
+  body.hermes-mirror .dnd_area-row-2-padding,
+  body.hermes-mirror .dnd_area-row-4-padding,
+  body.hermes-mirror .dnd_area-row-17-padding {
+    padding-top:    2.4rem !important;
+    padding-bottom: 2.4rem !important;
+  }
+}
