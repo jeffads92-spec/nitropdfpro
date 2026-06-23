@@ -1,0 +1,1 @@
+.stats-1{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));grid-gap:var(--gap-md)}.stats-1__stat-stat{color:var(--primary-color);font-size:3rem;font-weight:500}@media(min-width:992px){.stats-1__stat-stat{font-size:6rem}}
